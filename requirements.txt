@@ -1,0 +1,8 @@
+beautifulsoup4
+Markdown
+pymdown-extensions
+Pygments
+PyQt6
+pyqt6_sip
+pytest
+Requests

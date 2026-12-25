@@ -1,0 +1,84 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "./wp_publish_config_schema.json",
+    "title": "WordPress 发布器配置文件",
+    "description": "wp_publisher 的配置文件 config.json（JSONC，支持 // 行注释）。编辑器依据本 schema 提供字段补全与校验。",
+    "type": "object",
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "指向本 schema 文件的路径（相对 config.json 所在目录）。"
+        },
+        "wp_user": {
+            "type": "string",
+            "description": "WordPress 登录用户 ID（注意是 ID 而非用户名，可在 WordPress 后台「用户 -> 个人资料」页面查看 URL 中的 user_id）。"
+        },
+        "wp_app_password": {
+            "type": "string",
+            "description": "WordPress 应用密码，在「用户 -> 个人资料 -> 应用程序密码」中生成，格式形如 \"xxxx xxxx xxxx xxxx xxxx xxxx\"。"
+        },
+        "last_publish": {
+            "type": ["object", "null"],
+            "description": "上次发布/更新的文章记录，程序自动维护（发布/更新成功后写入）；CLI 的 update/delete 不带参数时会自动复用这里的文章 ID 和 Markdown 文件。",
+            "properties": {
+                "post_id": {
+                    "type": "integer",
+                    "description": "WordPress 文章 ID。"
+                },
+                "md_file": {
+                    "type": "string",
+                    "description": "Markdown 源文件路径（发布/更新时使用的文件）。"
+                },
+                "title": {
+                    "type": "string",
+                    "description": "文章标题。"
+                },
+                "updated_at": {
+                    "type": "string",
+                    "description": "记录更新时间，格式 YYYY-MM-DD HH:MM:SS。"
+                }
+            },
+            "required": ["post_id", "md_file"]
+        },
+        "history": {
+            "type": "array",
+            "description": "历史操作记录列表，程序自动维护。每次发布/更新/删除成功后在最前面插入一条记录；CLI 用 --history 查看、--clean-history 清空；GUI 日志区提供「打印历史 / 清空历史」按钮。",
+            "items": {
+                "type": "object",
+                "description": "单条操作记录。",
+                "properties": {
+                    "action": {
+                        "type": "string",
+                        "description": "操作类型：publish（发布）/ update（更新）/ delete（删除）。"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "文章标题。"
+                    },
+                    "post_id": {
+                        "type": "integer",
+                        "description": "WordPress 文章 ID。"
+                    },
+                    "author_id": {
+                        "type": "string",
+                        "description": "作者 ID（wp_user）。"
+                    },
+                    "md_file": {
+                        "type": "string",
+                        "description": "Markdown 源文件路径（发布/更新时使用的文件）。"
+                    },
+                    "link": {
+                        "type": "string",
+                        "description": "文章链接。"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "description": "操作时间，格式 YYYY-MM-DD HH:MM:SS。"
+                    }
+                }
+            }
+        }
+    },
+    "required": ["wp_user", "wp_app_password"],
+    "additionalProperties": true
+}

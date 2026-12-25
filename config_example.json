@@ -1,0 +1,23 @@
+{
+    // 配置架构注解（JSON Schema）：VS Code 等编辑器据此提供字段补全与校验
+    // 架构文件与 config.json 同目录：wp_publish_config_schema.json
+    "$schema": "./wp_publish_config_schema.json",
+
+    // WordPress 登录用户 ID（注意是 ID 而非用户名，
+    // 可在 WordPress 后台「用户 -> 个人资料」页面查看 URL 中的 user_id）
+    "wp_user": "你的用户ID",
+
+    // WordPress 应用密码
+    // 在「用户 -> 个人资料 -> 应用程序密码」中生成
+    // 格式形如 "xxxx xxxx xxxx xxxx xxxx xxxx"
+    "wp_app_password": "xxxx xxxx xxxx xxxx xxxx xxxx",
+
+    // 上次发布/更新的文章记录（程序自动维护，发布/更新成功后写入）
+    // CLI 的 update/delete 不带参数时会自动复用这里的文章 ID 和 Markdown 文件
+    "last_publish": null,
+
+    // 历史操作记录（程序自动维护）：每次发布/更新/删除成功后，
+    // 在列表开头插入一条记录（操作类型、标题、文章ID、作者ID、Markdown路径、链接、时间）
+    // CLI 用 --history 查看、--clean-history 清空；GUI 日志区提供「打印历史 / 清空历史」按钮
+    "history": []
+}
