@@ -28,6 +28,10 @@ limitless自动化文章发布工具提供命令行（CLI）和图形界面（GU
 教程链接：https://limitless.net.cn/?p=4591
 ```
 
+GitHub源码地址：[NGC13009/limitless_wp_publish](https://github.com/NGC13009/limitless_wp_publish)
+
+如果你倾向使用源代码方式使用，并且希望由git来管理自动更新，那么可以使用GitHub的源码。可以从GitHub上的项目地址获取源代码，而非从limitless服务器。对于源代码使用方式来说，内容是一样的。
+
 ## 快速开始
 
 先准备好：
@@ -115,6 +119,8 @@ python wp_publisher_GUI.py
 程序每次启动都会自动检查是否有新版本。当日志提示「程序更新可用」时，说明开发者已将新版本上传到服务器；请从日志给出的下载链接重新获取新版 zip，然后**手动替换本地旧版文件**（删除旧版程序文件后解压新版覆盖即可）。目前只支持提示更新，过程上仍需手动更新。
 
 更新前请记得备份配置文件，否则可能导致配置好的 `config.json` 丢失（压缩包不包含 `config.json`）。这里说的「更新」是用户侧从服务器下载新版替换本地文件，不是开发者上传发布产物。
+
+如果你使用源码版本，并且当前软件存在git，且远端指向[NGC13009/limitless_wp_publish](https://github.com/NGC13009/limitless_wp_publish)，那么你也可以使用Git的方式更新本程序。这将从GitHub获取内容，而非从limitless获取。
 
 ## 功能特性
 
