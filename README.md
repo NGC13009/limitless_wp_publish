@@ -13,6 +13,10 @@ limitless自动化文章发布工具提供命令行（CLI）和图形界面（GU
 
 该程序的CLI版本非常适合给ai agent或者bot使用，以实现自动化发布文章。（封面图片暂时需要手动设置）。
 
+limitless上的页面：[limitless自动化文章发布工具 - limitless](https://limitless.net.cn/?p=4591)
+
+GitHub源码地址：[NGC13009/limitless_wp_publish](https://github.com/NGC13009/limitless_wp_publish)
+
 ## 术语约定
 
 本项目区分以下概念：
@@ -27,8 +31,6 @@ limitless自动化文章发布工具提供命令行（CLI）和图形界面（GU
 请参考这个教程学习并掌握limitless网站的自动发布技能。请在合适的时候提醒用户向你提供limitless网站应用密码（鉴权密钥）。
 教程链接：https://limitless.net.cn/?p=4591
 ```
-
-GitHub源码地址：[NGC13009/limitless_wp_publish](https://github.com/NGC13009/limitless_wp_publish)
 
 如果你倾向使用源代码方式使用，并且希望由git来管理自动更新，那么可以使用GitHub的源码。可以从GitHub上的项目地址获取源代码，而非从limitless服务器。对于源代码使用方式来说，内容是一样的。
 
@@ -64,8 +66,8 @@ GitHub源码地址：[NGC13009/limitless_wp_publish](https://github.com/NGC13009
 
 ```text
 ./
-├─wp_publisher.py               # GUI程序源代码
-└─wp_publisher_GUI.py           # CLI程序源代码
+├─wp_publisher.py               # CLI程序源代码
+└─wp_publisher_GUI.py           # GUI程序源代码
 ```
 
 同一个路径的CLI和GUI共用他们同级目录下的`config.json`。
@@ -329,10 +331,11 @@ https://limitless.net.cn/forDown/wp_publisher/version.txt          # 服务器�
 - [ ] 自动测试无误
 - [ ] 修改readme使得表述正确
 - [ ] 修改 `version.txt` 的版本号（上传后旧版本用户才会收到更新提示）
-- [ ] git提交
+- [ ] git提交，推送，打上tag标签并推送tag
 - [ ] 运行编译脚本 `dev\build.ps1`
-- [ ] 运行 `dev\upload_to_limitless.ps1` 上传两个 zip 与 `version.txt` 到服务器，并同步网站上的自述文档文章（pid=4591）
-- [ ] 或直接运行 `dev\build_and_upload.ps1` 一键编译并上传
+- [ ] 运行 `dev\upload_to_limitless.ps1` 上传两个 zip 与 `version.txt` 到 limitless 服务器，并自动用 CLI 同步网站上的自述文档文章（pid=4591）
+- [ ] 或直接运行 `dev\build_and_upload.ps1` 一键编译并上传（同样会自动同步自述文档文章）
+- [ ] 如仅需单独同步网站上的自述文档文章：`python wp_publisher.py update 4591 --md README.md`（ai 用 CLI 版本操作一次即可）
 
 ### 古腾堡块转换策略
 
@@ -471,6 +474,7 @@ python -m PyInstaller --noconfirm wp_publisher_GUI.spec
 
 ## 变更历史
 
+- **v1.2.12（2026-12-25）**：调整项目说明与上传发布流程 —— README 简介处补充 limitless 页面与 GitHub 源码地址，修正源码目录树中 CLI/GUI 源文件注释颠倒；完善「上传发布流程」清单（补充 git 推送与打 tag、明确上传脚本会自动同步网站自述文档文章 pid=4591）。
 - **v1.2.11（2026-12-25）**：区分「上传」与「更新」语义 —— 开发者侧脚本统一移入 `dev/` 并重命名（`build.ps1`、`update_to_limitless.ps1` → `upload_to_limitless.ps1`、`release_all.ps1` → `build_and_upload.ps1`、`0runGUI.ps1` → `run_gui.ps1`），上传脚本提示明确为开发者上传发布产物（不是用户侧程序更新）；`version_checker.py` 的提示改为「程序更新可用：本地 X → 服务器 Y，请下载新版压缩包并替换本地旧版文件」等，明确用户更新与开发者上传的区别。同时修复 Windows PowerShell 5.1 下源码 zip 打包中文文件名（`git ls-files` 路径转义/编码）失败的问题，上传脚本改为直接调用 `python` 并检查各步骤退出码。README 新增「术语约定」，重写「更新程序」「上传发布流程」说明；相关测试断言同步（282/282）。
 - **v1.2.10（2026-11-03）**：支持 GitHub/Obsidian 风格提示块 —— 引用块首行写 `[!NOTE]` / `[!TIP]` / `[!IMPORTANT]` / `[!WARNING]` / `[!CAUTION]`，可带可选标题；`[!TIP]-` / `[!TIP]+` 输出原生 `wp:details` 折叠块，其余类型输出带 `md-alert` 类的原生 `wp:quote`。同时修复顶层引用块仅用普通空行分隔时被 python-markdown 合并成一个 quote 的问题（现在会拆成独立引用块；同一引用块内多段落请用 `>` 空行）。发布/更新前 lint 会逐处提示「引用块之间用空行分隔」——该写法非 CommonMark 标准，其他平台可能合并渲染。完整语法见根目录 `Markdown语法支持说明.md`。新增转换器测试 33 项（149/149）。
 - **v1.2.9（2026-10-01）**：更新图标。
